@@ -9,6 +9,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+            - name: Unzip project
+     run: unzip -o ShadowStrike.zip -d project
+     
          - name: Print test.keystore SHA-1
      run: keytool -list -v -keystore project/app/test.keystore -alias test -storepass android -keypass android | grep -i "SHA1:"
      
